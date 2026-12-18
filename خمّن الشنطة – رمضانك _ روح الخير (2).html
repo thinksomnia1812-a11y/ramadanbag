@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خمّن الشنطة – رمضانك | روح الخير</title>
+<meta name="claude:search" content="لعبة تفاعلية من حملة رمضانك: خمّن محتويات شنطة رمضان السنة اللي فاتت وعدد الشنط اللي اتوزعت بالبحث في مكتبة أصناف مع تعديل الكميات، شوف نتيجتك، وبعدها اعمل شنطتك والعب Play Catch واحفظ كارتك كصورة.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E8842;--dg:#153F1E;--o:#F08125;--mint:#F0FAF2;--lime:#CEE5BF;--lg:#A8D492;--peach:#FEEBD8;
+--bg:#fff;--card:#F0FAF2;--ink:#153F1E;--mute:#3b6a49;--line:#CEE5BF;--hd:#1E8842;--lgt:#1E8842;--cardbd:#CEE5BF;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%231E8842' fill-opacity='.07'%3E%3Ccircle cx='0' cy='0' r='38'/%3E%3Ccircle cx='64' cy='0' r='38'/%3E%3Ccircle cx='0' cy='64' r='38'/%3E%3Ccircle cx='64' cy='64' r='38'/%3E%3C/g%3E%3C/svg%3E");
+--f:"Baloo Bhaijaan 2",Tahoma,Arial,sans-serif;--b:"Alan Sans","Baloo Bhaijaan 2",Tahoma,Arial,sans-serif;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#153F1E;--card:#1c4f2b;--ink:#F0FAF2;--mute:#CEE5BF;--line:#2d6b3f;--hd:#A8D492;--lgt:#fff;--cardbd:#2d6b3f;color-scheme:dark;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23A8D492' fill-opacity='.07'%3E%3Ccircle cx='0' cy='0' r='38'/%3E%3Ccircle cx='64' cy='0' r='38'/%3E%3Ccircle cx='0' cy='64' r='38'/%3E%3Ccircle cx='64' cy='64' r='38'/%3E%3C/g%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{--bg:#153F1E;--card:#1c4f2b;--ink:#F0FAF2;--mute:#CEE5BF;--line:#2d6b3f;--hd:#A8D492;--lgt:#fff;--cardbd:#2d6b3f;color-scheme:dark;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23A8D492' fill-opacity='.07'%3E%3Ccircle cx='0' cy='0' r='38'/%3E%3Ccircle cx='64' cy='0' r='38'/%3E%3Ccircle cx='0' cy='64' r='38'/%3E%3Ccircle cx='64' cy='64' r='38'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--b)}
+body{background:var(--pat) var(--bg)}
+.scr{display:none;min-height:100%;max-width:520px;margin:0 auto;padding:14px 16px 110px;flex-direction:column;align-items:center}
+.scr.on{display:flex}
+.logo{width:140px;height:40px;--lg1:var(--lgt);--lg2:#F08125;align-self:flex-start}
+.wm{font:800 68px/1.1 var(--f);color:var(--hd);margin:10px 0 0;text-align:center}
+.h{display:flex;gap:10px;align-items:center;font:800 28px/1.3 var(--f);color:var(--hd);margin:10px 0 6px;align-self:flex-start}
+.h:before{content:"";width:6px;height:32px;border-radius:4px;background:var(--o)}
+p{margin:0 0 10px;text-align:center;line-height:1.7;max-width:38ch}
+.btn{font:700 19px var(--f);border:0;border-radius:24px 8px 24px 8px;padding:12px 26px;background:var(--o);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b85d0f;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b85d0f}
+.btn.alt{background:var(--g);box-shadow:0 5px 0 #14602d}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn:focus-visible,.it:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--cardbd);border-radius:26px 6px 26px 6px;padding:12px 16px;width:100%;margin:6px 0}
+.step{display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.5}
+.step i{font:800 22px var(--f);font-style:normal;background:var(--g);color:#fff;min-width:38px;height:38px;border-radius:50% 50% 50% 8px;display:grid;place-items:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.top{display:flex;gap:8px;width:100%;align-items:center;justify-content:space-between;margin-top:8px}
+.pill{background:var(--lime);color:#153F1E;border-radius:14px;padding:6px 12px;font-weight:700;font-size:14px;text-align:center;flex:1}
+.pill b{font:800 20px var(--f)}
+.pill.bad{animation:shake .4s;background:#f6b9a8}
+.pill.up{animation:pulse .4s;background:var(--lg)}
+@keyframes shake{25%{transform:translateX(7px)}75%{transform:translateX(-7px)}}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.meter{width:100%;height:12px;background:var(--lime);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.meter.o i{background:var(--o)}
+.bagw{position:relative;width:min(46vw,190px);aspect-ratio:300/340}
+.bagw.big{width:min(64vw,250px);animation:sway 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.bagw svg{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(21,63,30,.25))}
+.bagw.bump{animation:bump .35s}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+@keyframes bump{40%{transform:scale(1.07,.94)}}
+.peek{position:absolute;z-index:0;inset:-14% 12% auto;height:50%;display:flex;align-items:flex-end;justify-content:center}
+.peek span{font-size:clamp(28px,9vw,44px);margin:0 -5px;animation:pop .35s}
+@keyframes pop{from{transform:translateY(40px) scale(.3);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:10px}
+.it{font:700 14px var(--f);background:var(--card);color:var(--ink);border:3px solid var(--cardbd);border-radius:20px 6px 20px 6px;padding:8px 4px;cursor:pointer;text-align:center;line-height:1.3}
+.it em{font-style:normal;font-size:34px;display:block}
+.it small{display:block;color:var(--mute);font-size:13px}
+.it.on{border-color:var(--o);background:var(--peach);color:#153F1E}.it.on small{color:#7a4a15}
+.toast{min-height:50px;background:var(--peach);color:#153F1E;border-radius:18px 6px 18px 6px;padding:8px 14px;text-align:center;font-size:15px;line-height:1.5;margin-top:8px;width:100%}
+.bar{position:fixed;inset:auto 0 0;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%)}
+.rv{list-style:none;padding:0;margin:8px 0;width:100%}
+.rv li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--cardbd);border-radius:18px 6px 18px 6px;padding:8px 12px;margin-bottom:8px;opacity:0;animation:rise .45s forwards}
+.rv li em{font-style:normal;font-size:34px}
+.rv li span{flex:1;line-height:1.4;font-size:15px}.rv li b{display:block;font:700 18px var(--f);color:var(--hd)}
+@keyframes rise{from{transform:translateY(24px) scale(.9)}to{opacity:1}}
+#cardImg{width:min(60vw,260px);border-radius:26px 6px 26px 6px;box-shadow:0 10px 30px rgba(21,63,30,.35);display:none;margin:6px 0 12px}
+#gwrap{position:relative;width:100%;flex:1;min-height:56vh;touch-action:none;margin-top:8px}
+canvas#gc{width:100%;height:100%;display:block;border-radius:26px 6px 26px 6px;background:var(--card);border:1px solid var(--cardbd)}
+.ov{position:absolute;inset:0;background:var(--bg);opacity:.97;border-radius:26px 6px 26px 6px;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.ov.on{display:flex}
+.ov .h{align-self:center}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+
+.sb{position:relative;width:100%;margin:8px 0}
+.sb input,.cn input{width:100%;font:600 18px var(--b);padding:14px 16px;border-radius:22px 6px 22px 6px;border:2px solid var(--cardbd);background:var(--card);color:var(--ink)}
+.sb input:focus,.cn input:focus{outline:3px solid var(--o);border-color:transparent}
+#sug{position:absolute;inset:100% 0 auto;z-index:5;list-style:none;margin:6px 0 0;padding:6px;background:var(--bg);border:1px solid var(--cardbd);border-radius:18px;box-shadow:0 10px 24px rgba(21,63,30,.25);display:none}
+#sug li{padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;gap:10px;align-items:center;font-weight:600}
+#sug li em{font-style:normal;font-size:24px}
+#sug li:hover,#sug li.f{background:var(--lime);color:#153F1E}
+#sug li small{margin-inline-start:auto;color:var(--mute)}
+.rows{list-style:none;padding:0;margin:8px 0;width:100%}
+.rows li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--cardbd);border-radius:18px 6px 18px 6px;padding:8px 12px;margin-bottom:8px}
+.rows em{font-style:normal;font-size:30px}.rows span{flex:1;font:700 17px var(--f)}
+.stp{display:flex;gap:6px;align-items:center}.stp output{min-width:78px;text-align:center;font-weight:700;font-size:14px}
+.stp button,.rows .x{width:34px;height:34px;border-radius:50%;border:0;background:var(--g);color:#fff;font:800 20px var(--f);cursor:pointer}
+.rows .x{background:var(--peach);color:#b85d0f;font-size:16px}
+.rows button:focus-visible{outline:3px solid var(--o)}
+.rv li{border-radius:18px 6px 18px 6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="rekLogo" viewBox="567.80 269.39 232.39 66.23"><style>.ll{fill:var(--lg1,#fff)}.lb{fill:var(--lg2,#F08125)}</style><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 567.804688 319.425781 C 567.804688 318.5 567.988281 317.570312 568.3125 316.738281 C 569.289062 317.433594 570.632812 317.804688 571.976562 317.804688 C 575.875 317.804688 576.691406 313.679688 576.039062 307.1875 L 575.738281 300.15625 C 575.460938 297.003906 578.359375 295.957031 582.117188 296.328125 L 582.371094 302.199219 C 582.699219 305.628906 583.671875 306.789062 586.222656 306.789062 L 586.453125 306.789062 L 587.195312 310.175781 L 586.453125 313.609375 L 586.222656 313.609375 C 584.460938 313.609375 583.113281 313.191406 582.046875 312.21875 C 582.1875 318.988281 579.492188 324.574219 573.507812 324.574219 C 569.984375 324.574219 567.804688 322.625 567.804688 319.425781"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 591.667969 319.839844 C 591.667969 318.355469 592.828125 317.195312 594.3125 317.195312 C 595.796875 317.195312 596.953125 318.355469 596.953125 319.839844 C 596.953125 321.277344 595.796875 322.484375 594.3125 322.484375 C 592.828125 322.484375 591.667969 321.277344 591.667969 319.839844 M 585.777344 319.839844 C 585.777344 318.355469 586.9375 317.195312 588.421875 317.195312 C 589.90625 317.195312 591.066406 318.355469 591.066406 319.839844 C 591.066406 321.277344 589.90625 322.484375 588.421875 322.484375 C 586.9375 322.484375 585.777344 321.277344 585.777344 319.839844 M 586.453125 306.789062 L 586.683594 306.789062 C 589.28125 306.789062 590.347656 305.351562 590.347656 302.429688 L 590.347656 299.367188 C 590.347656 295.84375 593.316406 295.519531 596.65625 296.214844 L 596.65625 302.429688 C 596.65625 305.351562 597.722656 306.789062 600.320312 306.789062 L 600.550781 306.789062 L 601.292969 310.175781 L 600.550781 313.609375 L 600.320312 313.609375 C 596.332031 313.609375 593.875 312.03125 592.808594 309.015625 C 592.109375 311.890625 590.117188 313.609375 586.683594 313.609375 L 586.453125 313.609375 Z M 586.453125 306.789062"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 611.265625 285.882812 C 611.265625 284.398438 612.425781 283.238281 613.910156 283.238281 C 615.394531 283.238281 616.554688 284.398438 616.554688 285.882812 C 616.554688 287.320312 615.394531 288.523438 613.910156 288.523438 C 612.425781 288.523438 611.265625 287.320312 611.265625 285.882812 M 600.550781 306.789062 L 603.148438 306.789062 C 611.496094 306.789062 616.96875 305.816406 620.214844 300.761719 L 617.988281 299.785156 C 614.882812 298.347656 612.191406 297.699219 609.734375 297.699219 C 607.367188 297.699219 605.050781 298.300781 602.871094 299.878906 C 602.128906 298.535156 602.035156 297.097656 602.035156 296.585938 C 602.035156 292.644531 605.652344 291.019531 609.640625 291.019531 C 612.890625 291.019531 616.320312 292.042969 621.050781 294.128906 L 630.699219 298.257812 C 630.234375 301.410156 629.261719 303.171875 626.847656 303.21875 C 626.199219 303.21875 625.410156 302.984375 624.667969 302.707031 C 624.296875 303.402344 623.972656 304.007812 623.554688 304.65625 C 624.808594 306.09375 626.757812 306.789062 629.679688 306.789062 L 632.320312 306.789062 L 633.0625 310.175781 L 632.320312 313.605469 L 630.050781 313.605469 C 625.410156 313.605469 622.582031 311.660156 620.867188 308.042969 C 616.878906 312.03125 611.496094 313.605469 603.101562 313.605469 L 600.550781 313.605469 Z M 600.550781 306.789062"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 632.320312 306.789062 L 632.554688 306.789062 C 635.148438 306.789062 636.21875 305.351562 636.21875 302.429688 L 636.21875 284.398438 C 636.21875 280.871094 639.183594 279.945312 642.523438 280.640625 L 642.523438 303.125 C 642.523438 310.082031 639.511719 313.605469 632.554688 313.605469 L 632.320312 313.605469 Z M 632.320312 306.789062"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 646.820312 311.382812 L 646.820312 284.398438 C 646.820312 280.871094 649.742188 279.945312 653.128906 280.640625 L 653.128906 311.382812 C 653.128906 313.28125 651.644531 313.605469 649.976562 313.605469 C 648.210938 313.605469 646.820312 313.28125 646.820312 311.382812"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 662.101562 312.632812 C 662.101562 305.445312 668.59375 300.574219 677.777344 299.648438 L 677.40625 299.460938 C 674.671875 298.210938 671.980469 297.605469 669.523438 297.605469 C 667.15625 297.605469 664.835938 298.253906 662.703125 299.785156 C 661.914062 298.347656 661.867188 297.003906 661.867188 296.492188 C 661.867188 292.644531 665.300781 290.929688 669.335938 290.929688 C 672.675781 290.929688 676.109375 291.949219 680.515625 293.851562 L 688.628906 297.328125 C 688.628906 300.667969 687.609375 302.523438 684.964844 302.523438 C 674.855469 302.523438 668.363281 305.675781 668.363281 311.011719 C 668.363281 314.304688 671.640625 317.839844 676.863281 318.273438 C 679.914062 318.527344 683.757812 318.648438 686.375 315.828125 C 687.695312 317.277344 687.882812 318.777344 687.582031 319.847656 C 686.316406 324.359375 682.054688 324.867188 675.894531 324.847656 C 667.980469 324.824219 662.101562 319.914062 662.101562 312.632812"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 699.542969 307.835938 C 701.304688 307.835938 702.695312 307.402344 703.902344 306.699219 C 703.34375 304.394531 701.769531 303.324219 699.496094 303.324219 C 697.269531 303.324219 696.109375 304.359375 696.109375 305.628906 C 696.109375 306.867188 697.175781 307.835938 699.542969 307.835938 M 690.242188 319.910156 C 689.710938 318.464844 690.148438 316.847656 691.03125 315.828125 C 692.652344 317.5 694.835938 318.335938 697.570312 318.335938 C 701.976562 318.335938 704.164062 314.90625 704.535156 310.917969 C 703.28125 312.402344 701.382812 313.28125 699.0625 313.28125 C 694.238281 313.28125 691.175781 310.21875 691.175781 305.027344 C 691.175781 300.25 694.425781 296.214844 700.222656 296.214844 C 706.25 296.214844 710.332031 300.992188 710.332031 309.664062 C 710.332031 317.917969 706.242188 324.640625 697.941406 324.640625 C 694.371094 324.640625 691.40625 323.074219 690.242188 319.910156"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 711.035156 319.425781 C 711.035156 318.5 711.21875 317.570312 711.542969 316.738281 C 712.519531 317.433594 713.863281 317.804688 715.207031 317.804688 C 719.105469 317.804688 719.359375 313.746094 718.707031 307.253906 L 718.058594 300.15625 C 717.78125 297.003906 720.867188 295.84375 724.621094 296.214844 L 725.664062 306.882812 C 726.59375 316.34375 724.855469 324.574219 717.203125 324.574219 C 713.445312 324.574219 711.035156 322.625 711.035156 319.425781"/><path class="lb" transform="matrix(1 0 0 1 0 0)" d="M 798.101562 306.285156 C 799.015625 305.59375 800.316406 306.332031 800.1875 307.46875 C 798.402344 323.304688 784.925781 335.613281 768.5625 335.613281 C 752.203125 335.613281 738.726562 323.304688 736.941406 307.46875 C 736.8125 306.332031 738.113281 305.59375 739.023438 306.285156 C 746.648438 312.074219 757.070312 315.640625 768.5625 315.640625 C 780.058594 315.640625 790.480469 312.074219 798.101562 306.285156"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 775.835938 283.789062 C 775.835938 289.566406 773.140625 294.71875 768.941406 298.050781 C 768.707031 298.238281 768.375 298.238281 768.140625 298.050781 C 763.9375 294.71875 761.246094 289.566406 761.246094 283.789062 C 761.246094 278.011719 763.9375 272.859375 768.140625 269.527344 C 768.375 269.339844 768.707031 269.339844 768.941406 269.527344 C 773.140625 272.859375 775.835938 278.011719 775.835938 283.789062"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 785.910156 304.660156 C 781.820312 308.707031 776.683594 309.8125 771.019531 309.761719 C 770.671875 309.757812 770.386719 309.472656 770.382812 309.125 C 770.335938 303.761719 771.566406 298.328125 775.652344 294.285156 C 779.742188 290.242188 785.132812 289.117188 790.566406 289.160156 C 790.914062 289.164062 791.199219 289.445312 791.207031 289.792969 C 791.304688 295.332031 790.003906 300.613281 785.910156 304.660156"/><path class="ll" transform="matrix(1 0 0 1 0 0)" d="M 751.191406 304.691406 C 755.28125 308.734375 760.417969 309.839844 766.085938 309.789062 C 766.433594 309.785156 766.71875 309.5 766.722656 309.152344 C 766.769531 303.789062 765.539062 298.355469 761.453125 294.316406 C 757.359375 290.269531 751.972656 289.144531 746.535156 289.1875 C 746.191406 289.191406 745.902344 289.472656 745.898438 289.820312 C 745.800781 295.359375 747.097656 300.640625 751.191406 304.691406"/></symbol></svg>
+<template id="bagT">
+<div class="bagw %CLS%"><div class="peek"></div>
+<svg viewBox="0 0 300 340" role="img" aria-label="شنطة رمضان"><path d="M95 112V60Q95 22 150 22T205 60v52" fill="none" stroke="#c96a15" stroke-width="9" stroke-linecap="round"/>
+<path d="M38 112H262L277 318Q278 334 262 334H38Q22 334 23 318Z" fill="#F0FAF2" stroke="#CEE5BF" stroke-width="2"/><path d="M38 112H262L264 140H36Z" fill="#F08125"/>
+<use href="#rekLogo" x="55" y="188" width="190" height="55" style="--lg1:#1E8842;--lg2:#F08125"/>
+<text x="150" y="285" text-anchor="middle" font-size="22" font-weight="700" fill="#1E8842" font-family="Baloo Bhaijaan 2,Tahoma">شنطة رمضان</text></svg></div>
+</template>
+
+<section class="scr on" id="s-intro">
+<svg class="logo" viewBox="0 0 232.39 66.23" role="img" aria-label="روح الخير"><use href="#rekLogo" width="232.39" height="66.23"/></svg>
+<div class="wm">رمضانك</div>
+<div class="h" style="align-self:center">خمّن شنطة السنة اللي فاتت</div>
+<div class="bagw big" id="introBag"></div>
+<div class="card step"><i>1</i><span>اكتب اسم أي صنف في البحث وهيظهرلك مع شكله.</span></div>
+<div class="card step"><i>2</i><span>ظبّط الكمية، وخمّن كام شنطة وزّعنا.</span></div>
+<div class="card step"><i>3</i><span>شوف نتيجتك، وبعدها اعمل شنطتك انت.</span></div>
+<div class="card step"><i>4</i><span>العب والتقط كل أصنافك (اللي خمّنتها واللي اخترتها)، واحفظ كارتك صورة.</span></div>
+<div class="row"><button class="btn" id="start">ابدأ التخمين</button></div>
+</section>
+
+<section class="scr" id="s-b">
+<svg class="logo" viewBox="0 0 232.39 66.23" role="img" aria-label="روح الخير"><use href="#rekLogo" width="232.39" height="66.23"/></svg>
+<div class="h" id="bt"></div>
+<p id="bp" style="margin:0 0 4px"></p>
+<div class="card cn" id="cntCard"><label for="cnt" style="font:700 17px var(--f)">كام شنطة وزّعنا السنة اللي فاتت؟</label>
+<input id="cnt" type="number" inputmode="numeric" min="1" max="5000" placeholder="اكتب رقم، مثلا 200" style="margin-top:6px"></div>
+<div class="sb"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن صنف: رز، زيت، فرخة..." aria-label="ابحث عن صنف"><ul id="sug"></ul></div>
+<div class="bagw" id="bag"></div>
+<div class="pill" style="flex:none;width:100%;margin-top:8px">في الشنطة <b id="n">0</b> صنف <span id="hint"></span></div>
+<ul class="rows" id="rows"></ul>
+<div class="bar"><button class="btn" id="go" disabled></button></div>
+</section>
+
+<section class="scr" id="s-res">
+<div class="h">نتيجة التخمين</div>
+<div class="wm" id="pts" style="margin:0"></div>
+<p id="rk" style="font:700 20px var(--f);margin:0"></p>
+<p id="cr"></p>
+<ul class="rv" id="rv"></ul>
+<div class="row"><button class="btn" id="mine">اعمل شنطتك انت</button></div>
+</section>
+
+<section class="scr" id="s-game">
+<div class="h">Play Catch</div>
+<div class="top"><div class="pill">الوقت <b id="gtm">30</b></div><div class="pill">نقاطك <b id="gsc">0</b> <b id="gmx" style="color:#b85d0f"></b></div></div>
+<div id="gwrap"><canvas id="gc"></canvas><div class="ov on" id="gov"></div></div>
+</section>
+
+<section class="scr" id="s-fin">
+<div class="h">شنطتك جاهزة</div>
+<p>دي صورة شنطتك. احفظها أو شاركها. وعايز تتسلى؟ العب Play Catch، ونقاطك هتتضاف على الكارت.</p>
+<img id="cardImg" alt="كارت شنطتي">
+<div class="row"><button class="btn" id="shareB">شارك الصورة</button><button class="btn alt" id="dlB">نزّل الصورة</button>
+<button class="btn alt" id="replay">🎮 Play Catch</button><button class="btn alt" id="edit">عدّل الشنطة</button><button class="btn alt" id="again">شنطة جديدة</button></div>
+</section>
+
+<script>
+/* ===== عدّل هنا: إجابة السنة اللي فاتت (الأسماء لازم تطابق المكتبة) ===== */
+const ANSWER={count:330,items:[['رز',3],['مكرونة',2],['سكر',1],['زيت',1],['عدس',.5],['فاصوليا',.5],['فول ناشف',1],['ملح',2],['بصل',1],['بطاطس',3],['بلح',1]]};
+/* ===== مكتبة الأصناف: إيموجي|الاسم|الوحدة|الخطوة|الافتراضي|أسماء تانية ===== */
+const LIB=`🍚|رز|كجم|.25|1|ارز
+🍝|مكرونة|كجم|.25|1|معكرونة باستا
+🌴|بلح|كجم|.25|1|
+🌾|برغل|كجم|.25|1|بلغور
+🌾|دقيق|كجم|.25|1|طحين
+🥣|فريك|كجم|.25|1|
+🍜|شعرية|كجم|.25|.5|
+🫘|فول ناشف|كجم|.25|1|فول
+🫘|فاصوليا|كجم|.25|.5|فاصوليه
+🫘|لوبيا|كجم|.25|.5|
+🫘|حمص|كجم|.25|.5|
+🥣|عدس|كجم|.25|.5|
+🫒|زيت|لتر|1|1|زيت طعام
+🧈|سمنة|علبة|1|1|سمن
+🧂|ملح|كيس|1|1|
+🍬|سكر|كجم|.25|1|
+🍯|عسل|برطمان|1|1|عسل اسود
+🍯|مربى|علبة|1|1|مربي
+🥜|طحينة|علبة|1|1|طحينه
+🍅|صلصة|علبة|1|1|صلصه
+🍅|معجون طماطم|علبة|1|1|
+🥫|فول معلب|علبة|1|2|فول جاهز
+🥫|تونة|علبة|1|1|
+🐟|سردين|علبة|1|1|
+🥫|لانشون|علبة|1|1|
+🧀|جبنة|كجم|.25|.25|جبن
+🥛|لبن|لتر|1|1|حليب
+🥚|بيض|طبق|1|1|بيضة
+🧈|زبدة|قطعة|1|1|
+🍗|فرخة|كجم|.25|1.5|فراخ دجاج
+🥩|لحمة|كجم|.25|.5|لحم
+🐟|سمك|كجم|.25|1|
+🥔|بطاطس|كجم|.25|1|
+🧅|بصل|كجم|.25|1|
+🍅|طماطم|كجم|.25|1|
+🥕|جزر|كجم|.25|1|
+🫛|بسلة|كجم|.25|1|
+🧄|ثوم|كجم|.25|.25|
+🍆|باذنجان|كجم|.25|1|
+🥒|خيار|كجم|.25|1|
+🥬|جرجير|حزمة|1|1|
+🍋|ليمون|كجم|.25|.5|
+🍊|برتقال|كجم|.25|1|
+🍎|تفاح|كجم|.25|1|
+🍌|موز|كجم|.25|1|
+🍇|عنب|كجم|.25|1|
+🍉|بطيخ|قطعة|1|1|
+🥭|مانجو|كجم|.25|1|
+🌴|تمر|كجم|.25|.5|
+🍇|زبيب|كجم|.25|.25|
+🥜|مكسرات|كيس|1|1|ياميش لوز فول سوداني
+🥥|جوز هند|كيس|1|1|
+🧃|قمر الدين|علبة|1|1|
+🧃|عصير|علبة|1|1|
+☕|شاي|علبة|1|1|
+☕|قهوة|علبة|1|1|
+🍪|بسكويت|علبة|1|1|
+🍪|كحك|علبة|1|1|
+🍫|شوكولاتة|قطعة|1|1|
+🍮|حلويات|علبة|1|1|حلاوة
+🥖|عيش|رغيف|1|5|خبز
+🌶️|بهارات|علبة|1|1|شطة
+🧼|صابون|قطعة|1|2|
+🧴|مسحوق غسيل|كيس|1|1|
+🧻|مناديل|علبة|1|1|
+💧|مياه|زجاجة|1|1|ماء
+🍟|شيبسي|كيس|1|1|
+🥤|مياه غازية|زجاجة|1|1|بيبسي كولا
+🥜|فول سوداني|كيس|1|1|سوداني
+🍞|توست|كيس|1|1|عيش توست
+🥣|شوفان|علبة|1|1|
+🍫|كاكاو|علبة|1|1|
+🫙|خل|زجاجة|1|1|
+🍠|بطاطا|كجم|.25|1|
+🥬|كرنب|كجم|.25|1|ملفوف
+🥬|خس|حزمة|1|1|
+🌿|نعناع|حزمة|1|1|
+🍐|كمثرى|كجم|.25|1|كمتري
+🍓|فراولة|كجم|.25|1|
+🥛|زبادي|علبة|1|2|روب
+🌺|كركديه|كيس|1|1|
+🌿|عرقسوس|كيس|1|1|
+🥤|تمر هندي|كيس|1|1|
+🥜|لوز|كيس|1|1|
+🥜|عين جمل|كيس|1|1|جوز
+🥜|لب|كيس|1|1|لب ابيض سوبر
+🍇|خشاف|كيس|1|1|ياميش مشمش
+🥞|قطايف|كجم|.25|1|
+🥞|كنافة|كجم|.25|1|
+🌾|سميد|كجم|.25|1|
+🍞|بقسماط|علبة|1|1|
+🥣|كورن فليكس|علبة|1|1|
+🧂|كمون|علبة|1|1|
+🧂|فلفل أسود|علبة|1|1|
+🥒|مخلل|برطمان|1|1|طرشي
+🫒|زيتون|برطمان|1|1|
+🌽|ذرة معلب|علبة|1|1|
+🧀|جبنة بيضاء|علبة|1|1|فيتا
+🧀|جبنة رومي|كجم|.25|.25|
+🫒|زيت زيتون|زجاجة|1|1|
+🌭|سجق|كجم|.25|.5|
+🥩|كبدة|كجم|.25|.5|
+🥒|كوسة|كجم|.25|1|
+🫑|فلفل|كجم|.25|1|
+🥦|قرنبيط|كجم|.25|1|
+🌱|بامية|كجم|.25|.5|
+🍑|خوخ|كجم|.25|1|
+🍊|يوسفي|كجم|.25|1|
+🍍|أناناس|قطعة|1|1|
+🧽|سائل جلي|زجاجة|1|1|
+🧴|شامبو|زجاجة|1|1|
+🪥|معجون أسنان|عبوة|1|1|
+🏮|فانوس|قطعة|1|1|
+📅|إمساكية|قطعة|1|1|
+📖|مصحف|قطعة|1|1|
+🧸|لعبة|قطعة|1|1|لعب
+👕|ملابس|قطعة|1|1|هدوم`.split('\n').map(l=>{const[e,n,u,s,d,a]=l.split('|');return{e,n,u,s:+s,d:+d,k:nz(n+' '+(a||''))}});
+function nz(s){return s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').toLowerCase().trim()}
+const $=s=>document.querySelector(s),byName=Object.fromEntries(LIB.map(x=>[x.n,x]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let mode='guess',L={guess:[],mine:[]},custom={},res=null,blob=null,fi=-1;
+const get=n=>byName[n]||custom[n],cur=()=>L[mode],fmt=q=>+(+q).toFixed(2);
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==='s-'+id));scrollTo(0,0)};
+const sym=document.getElementById('rekLogo').innerHTML.replace('var(--lg1,#fff)','#fff').replace('var(--lg2,#F08125)','#F08125');
+const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="567.80 269.39 232.39 66.23">'+sym+'</svg>';
+$('#introBag').innerHTML=$('#bagT').innerHTML.replace('%CLS%','');$('#bag').innerHTML=$('#bagT').innerHTML.replace('%CLS%','');
+/* ===== البحث ===== */
+const inp=$('#q'),sug=$('#sug');
+function find(q){q=nz(q);if(!q)return[];return LIB.filter(x=>x.k.includes(q)).sort((a,b)=>(nz(b.n).startsWith(q))-(nz(a.n).startsWith(q))).slice(0,6)}
+function sugShow(){const q=inp.value,r=find(q),have=cur().map(x=>x.n);
+ let h=r.map((x,i)=>`<li data-n="${x.n}" class="${i===fi?'f':''}"><em>${x.e}</em>${x.n}<small>${have.includes(x.n)?'✓ مضاف':x.u}</small></li>`).join('');
+ if(!r.length&&nz(q).length>1)h=`<li data-c="${esc(q.trim())}">➕ أضف «${esc(q.trim())}» كصنف جديد</li>`;
+ sug.innerHTML=h;sug.style.display=h?'block':'none'}
+function pick(n,c){if(c){n=c.slice(0,24);if(!byName[n])custom[n]={e:'🛒',n,u:'قطعة',s:1,d:1}}
+ const m=get(n);if(!m)return;if(!cur().some(x=>x.n===n)&&cur().length<30)cur().push({n,q:m.d});inp.value='';fi=-1;sug.style.display='none';render()}
+inp.oninput=()=>{fi=-1;sugShow()};inp.onfocus=sugShow;
+inp.onkeydown=e=>{const n=sug.children.length;if(e.key==='ArrowDown'){fi=(fi+1)%n;sugShow();e.preventDefault()}else if(e.key==='ArrowUp'){fi=(fi-1+n)%n;sugShow();e.preventDefault()}else if(e.key==='Enter'&&n){const li=sug.children[Math.max(0,fi)];pick(li.dataset.n,li.dataset.c)}};
+sug.onclick=e=>{const li=e.target.closest('li');if(li)pick(li.dataset.n,li.dataset.c)};
+document.addEventListener('click',e=>{if(!e.target.closest('.sb'))sug.style.display='none'});
+/* ===== الشنطة ===== */
+function render(){
+ $('#rows').innerHTML=cur().map((x,i)=>{const m=get(x.n);return`<li><em>${m.e}</em><span>${esc(x.n)}</span><div class="stp"><button data-i="${i}" data-d="-1" aria-label="أقل">−</button><output>${fmt(x.q)} ${m.u}</output><button data-i="${i}" data-d="1" aria-label="أكتر">+</button></div><button class="x" data-i="${i}" data-d="0" aria-label="شيل الصنف">✕</button></li>`}).join('');
+ $('#bag .peek').innerHTML=cur().slice(-6).map(x=>`<span>${get(x.n).e}</span>`).join('');
+ $('#n').textContent=cur().length;$('#go').disabled=!(cur().length&&(mode==='mine'||+$('#cnt').value>0))}
+$('#rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d,x=cur()[i];if(d===0)cur().splice(i,1);else{const m=get(x.n);x.q=Math.max(m.s,Math.min(99,x.q+d*m.s))}render()};
+$('#cnt').oninput=render;
+function goBuild(m){mode=m;const g=m==='guess';
+ $('#bt').textContent=g?'خمّن شنطة السنة اللي فاتت':'اعمل شنطتك انت';
+ $('#bp').textContent=g?'إيه اللي كان في الشنطة؟ ابحث عن الأصناف وظبّط الكميات.':'نفس الفكرة: ابحث، ضيف، وظبّط الكميات. مفيش ميزانية، شنطتك زي ما تحب.';
+ $('#cntCard').style.display=g?'block':'none';$('#hint').textContent=g?'(تلميح: كان فيها '+ANSWER.items.length+' صنف)':'';
+ $('#go').textContent=g?'كشف الإجابة':'خلّصت الشنطة';render();show('b')}
+$('#start').onclick=()=>goBuild('guess');$('#edit').onclick=()=>goBuild('mine');
+$('#go').onclick=()=>mode==='guess'?doGuess():doFinish();
+$('#mine').onclick=()=>goBuild('mine');
+$('#again').onclick=()=>{L.mine=[];gscore=null;goBuild('mine')};
+/* ===== النتيجة ===== */
+function doGuess(){const A=ANSWER.items,g=cur(),N=A.length;let found=0,qs=0;
+ const rows=A.map(([n,q])=>{const x=g.find(y=>y.n===n);if(!x)return{n,q,miss:1};found++;const c=Math.max(0,1-Math.abs(x.q-q)/q);qs+=c;return{n,q,gq:x.q,c}});
+ const wrong=g.filter(y=>!A.some(a=>a[0]===y.n)),gc=+$('#cnt').value||0,cc=Math.max(0,1-Math.abs(gc-ANSWER.count)/ANSWER.count);
+ const pts=Math.round(60*Math.max(0,found-.5*wrong.length)/N+25*qs/N+15*cc);res={pts};
+ $('#pts').innerHTML=`${pts}<small style="font-size:28px">/100</small>`;
+ $('#rk').textContent=pts>=85?'ذاكرة حديد! 🧠🔥':pts>=60?'متابع شاطر 👏💚':pts>=35?'قربت أوي 😉✨':'محتاج تتابعنا أكتر 😄💚🌙';
+ $('#cr').innerHTML=`خمّنت <b>${gc}</b> شنطة، والحقيقي اتوزّع <b>${ANSWER.count}</b>.`;
+ const li=(e,t,s,col,i)=>`<li style="animation-delay:${i*.35}s;border-inline-start:6px solid ${col}"><em>${e}</em><span><b>${t}</b>${s}</span></li>`;
+ let i=0;$('#rv').innerHTML=rows.map(r=>{const m=get(r.n),u=m.u,k=i++;
+  return r.miss?li(m.e,r.n,`نسيته. الصح: ${fmt(r.q)} ${u}`,'#c0392b',k):r.c>=.99?li(m.e,r.n,`صح بالظبط: ${fmt(r.q)} ${u} ✓`,'#1E8842',k):li(m.e,r.n,`الصنف صح، خمّنت ${fmt(r.gq)} والصح ${fmt(r.q)} ${u}`,'#F08125',k)}).join('')
+  +wrong.map(w=>li(get(w.n).e,esc(w.n),'مكانش في الشنطة','#c0392b',i++)).join('');
+ show('res')}
+/* ===== لعبة الالتقاط: كل اقتراحاتك (التخمين + شنطتك) ===== */
+const JUNK=['🍟','🥤','🍔','🍩'],SECS=30;
+let cv,cx,GW,GH,px,its=[],pops=[],pool=[],gpts=0,gstreak=0,tl,run,last,spawn,keys={},gscore=null;
+const gmult=()=>1+.5*Math.min(2,Math.floor(gstreak/5));
+function startGame(){
+ const names=[...new Set([...L.guess,...L.mine].map(x=>x.n))].filter(n=>get(n)&&n!=='شيبسي'&&n!=='مياه غازية');
+ pool=names.map(n=>({e:get(n).e,w:ANSWER.items.some(a=>a[0]===n)?2:1}));
+ show('game');cv=$('#gc');const r=cv.getBoundingClientRect();GW=cv.width=r.width*devicePixelRatio;GH=cv.height=r.height*devicePixelRatio;cx=cv.getContext('2d');px=GW/2;its=[];pops=[];
+ $('#gsc').textContent=0;$('#gtm').textContent=SECS;$('#gmx').textContent='';
+ const o=$('#gov');o.className='ov on';
+ o.innerHTML='<div class="h">Play Catch</div><p>حرّك الشنطة بصباعك أو بالأسهم واجمع أصناف <b>اقتراحاتك</b>: اللي خمّنتها واللي حطيتها في شنطتك. الصنف اللي كان فعلا في شنطة السنة اللي فاتت بنقطتين. كل 5 ورا بعض بيضاعفوا نقطك. الشيبسي والمشروبات بتخصم.</p><button class="btn" id="gstart">ابدأ</button>';
+ $('#gstart').onclick=go;gdraw()}
+function go(){$('#gov').classList.remove('on');its=[];pops=[];gpts=0;gstreak=0;tl=SECS;spawn=0;last=performance.now();run=true;requestAnimationFrame(loop)}
+function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000),k=devicePixelRatio;last=t;tl-=dt;spawn-=dt;
+ if(keys.ArrowLeft)px-=GW*dt*1.1;if(keys.ArrowRight)px+=GW*dt*1.1;px=Math.max(40,Math.min(GW-40,px));
+ if(spawn<=0){spawn=.6-Math.min(.25,(SECS-tl)/100);const bad=Math.random()<.22,g=pool[Math.random()*pool.length|0];its.push({x:60+Math.random()*(GW-120),y:-40,e:bad?JUNK[Math.random()*4|0]:g.e,bad,w:g.w,v:GH*(.3+(SECS-tl)/100)})}
+ its.forEach(o=>o.y+=o.v*dt);pops.forEach(q=>{q.y-=60*k*dt;q.l-=dt});pops=pops.filter(q=>q.l>0);
+ its=its.filter(o=>{if(o.y>GH-110*k/1.4&&o.y<GH-30&&Math.abs(o.x-px)<70*k/1.4){
+  if(o.bad){gpts=Math.max(0,gpts-2);gstreak=0;pops.push({x:o.x,y:o.y,t:'-2',c:'#c0392b',l:.8})}
+  else{const g=o.w*gmult();gpts+=g;gstreak++;pops.push({x:o.x,y:o.y,t:'+'+fmt(g),c:o.w>1?'#b8860b':'#1E8842',l:.8})}
+  $('#gsc').textContent=fmt(gpts);$('#gmx').textContent=gmult()>1?'×'+gmult():'';return false}return o.y<GH+40});
+ $('#gtm').textContent=Math.max(0,Math.ceil(tl));gdraw();if(tl<=0){run=false;gend()}else requestAnimationFrame(loop)}
+function gdraw(){cx.clearRect(0,0,GW,GH);cx.textAlign='center';const k=devicePixelRatio;cx.font=`${44*k}px sans-serif`;its.forEach(o=>cx.fillText(o.e,o.x,o.y));cx.font=`${72*k}px sans-serif`;cx.fillText('🛍️',px,GH-40);
+ cx.font=`800 ${30*k}px sans-serif`;pops.forEach(q=>{cx.fillStyle=q.c;cx.globalAlpha=Math.max(0,q.l/.8);cx.fillText(q.t,q.x,q.y)});cx.globalAlpha=1}
+function gend(){gscore=Math.round(gpts);const r=gscore>=45?'بطل الشنط':gscore>=28?'محترف تعبئة':gscore>=14?'متطوع شاطر':'لسه بتسخّن';
+ const o=$('#gov');o.classList.add('on');
+ o.innerHTML='<div class="h">خلص الوقت</div><p>جبت <b>'+gscore+'</b> نقطة.<br>'+r+'</p><div class="row"><button class="btn" id="gcard">شوف كارت شنطتك</button><button class="btn alt" id="gr">العب تاني</button></div>';
+ $('#gcard').onclick=doFinish;$('#gr').onclick=startGame}
+const gmv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)*GW/r.width};
+$('#gwrap').addEventListener('pointermove',e=>run&&gmv(e));$('#gwrap').addEventListener('pointerdown',e=>run&&gmv(e));
+addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
+$('#replay').onclick=startGame;
+/* ===== صورة الشنطة ===== */
+const img=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u});
+async function card(){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Baloo Bhaijaan 2",Tahoma,sans-serif';
+ try{await document.fonts.load('800 60px "Baloo Bhaijaan 2"')}catch(e){}
+ x.fillStyle='#153F1E';x.fillRect(0,0,W,H);x.fillStyle='rgba(168,212,146,.07)';
+ for(let a=0;a<=W+200;a+=200)for(let b=0;b<=H+200;b+=200){x.beginPath();x.arc(a,b,120,0,7);x.fill()}
+ const lg=await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO)),lw=460;x.drawImage(lg,(W-lw)/2,110,lw,lw*66.23/232.39);
+ x.direction='rtl';x.textAlign='center';
+ const T=(t,y,sz,col,w=700)=>{x.font=`${w} ${sz}px ${F}`;x.fillStyle=col;x.fillText(t,W/2,y)};
+ T('رمضانك',430,150,'#fff',800);x.fillStyle='#F08125';x.fillRect(W/2-60,470,120,10);T('شنطة رمضان اللي عملتها',590,68,'#CEE5BF');
+ const M=L.mine,rows=Math.ceil(M.length/2),rh=Math.max(46,Math.min(96,Math.floor(760/Math.max(1,rows))));x.textAlign='right';
+ M.forEach((o,n)=>{const m=get(o.n);x.font=`700 ${Math.min(44,rh*.52)}px ${F}`;x.fillStyle='#F0FAF2';x.fillText(`${m.e} ${o.n} ${fmt(o.q)} ${m.u}`,n%2?530:990,720+Math.floor(n/2)*rh)});
+ x.textAlign='center';if(gscore!=null)T(`جبت ${gscore} نقطة في لعبة Play Catch`,1510,50,'#fff');if(res)T(`خمّنت شنطة السنة اللي فاتت: ${res.pts}/100`,1590,50,'#EDB458');
+ T('جرّب انت كمان واعمل شنطتك',1700,56,'#F08125',800);T('رمضانك مع روح الخير',1790,42,'#CEE5BF',500);return c}
+async function doFinish(){show('fin');$('#cardImg').style.display='none';const c=await card();blob=await new Promise(r=>c.toBlob(r,'image/png'));$('#cardImg').src=URL.createObjectURL(blob);$('#cardImg').style.display='block'}
+async function share(b){const f=new File([b],'my-ramadan-bag.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'رمضانك'});return}catch(e){if(e.name==='AbortError')return}}dl(b)}
+function dl(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-ramadan-bag.png';a.click()}
+$('#shareB').onclick=()=>share(blob);$('#dlB').onclick=()=>dl(blob);
+</script>
+</body>
+</html>
